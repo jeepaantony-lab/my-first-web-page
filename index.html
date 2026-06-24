@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dynamic Number Calculator</title>
+</head>
+<body>
+    <h2>Number Calculator</h2>
+
+    <label>Enter a Number:</label>
+    <input type="number" id="num" step="any">
+    <button onclick="calculate()">Calculate</button>
+
+    <h3>Results:</h3>
+    <p id="result"></p>
+
+    <script>
+        function calculate() {
+            let num = parseFloat(document.getElementById("num").value);
+
+            if (isNaN(num)) {
+                document.getElementById("result").innerHTML =
+                    "Please enter a valid number.";
+                return;
+            }
+
+            let squareRoot = Math.sqrt(num);
+            let roundedValue = Math.round(num);
+            let floorValue = Math.floor(num);
+            let ceilValue = Math.ceil(num);
+
+            document.getElementById("result").innerHTML =
+                "<b>Number:</b> " + num + "<br>" +
+                "<b>Square Root:</b> " + squareRoot + "<br>" +
+                "<b>Rounded Value:</b> " + roundedValue + "<br>" +
+                "<b>Floor Value:</b> " + floorValue + "<br>" +
+                "<b>Ceil Value:</b> " + ceilValue;
+        }
+    </script>
+</body>
+</html>
